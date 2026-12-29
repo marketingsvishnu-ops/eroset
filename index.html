@@ -66,6 +66,7 @@
     .banner {
       min-height: 160px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
@@ -105,6 +106,33 @@
       font-size: 15px;
       line-height: 1.6;
       margin-bottom: 22px;
+    }
+
+    .bonus {
+      margin-top: -10px;
+      color: #ff4545;
+      font-size: clamp(26px, 7vw, 34px);
+      line-height: 1.15;
+      font-weight: 900;
+      animation: bonus-blink 2.5s ease-in-out infinite;
+    }
+
+    .banner .bonus {
+      margin-top: 0;
+      font-size: clamp(20px, 5vw, 26px);
+      animation: none;
+    }
+
+    @keyframes bonus-blink {
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bonus {
+        animation: none;
+      }
     }
 
     .btn {
@@ -207,6 +235,7 @@
 
     <div class="banner">
       <div class="logo">MULTICRIC</div>
+      <p class="bonus">GET 10% BONUS</p>
     </div>
 
     <h1>
@@ -219,6 +248,8 @@
       Real-money gambling and sports betting
       account information.
     </p>
+
+    <p class="bonus">GET 10% BONUS</p>
 
     <a class="btn id-button"
        href="https://www.multicric.com/?code=266ICE"
